@@ -1,0 +1,134 @@
+The group will be able to establish a pairwise private and authentic channel by
+following the Elliptic Curve Die Hellman [4] scheme. The domain parameters
+
+(that is, p, a, b, G, n, h) of the ECDH scheme will be pre-established by the ver-
+ied rmware running on the individual member’s device. Suppose Alice wants
+
+to establish a shared key with Bob, but the only channel available for them may
+
+be eavesdropped by a third party. Also, each party must have a key pair suit-
+able for elliptic curve cryptography, consisting of a private key d (a randomly
+
+selected integer in the interval [1, n−1]) and a public key represented by a point
+Q (where Q = d ·G, that is, the result of adding G to itself d times). Let Alice’s
+key pair be dA, QA and Bob’s key pair be dB, QB. Each party must know the
+other party’s public key prior to the execution of the protocol. This will be
+enabled by the pre-established shared root Xpubs during the provisioning of
+individual X1 Wallet during production.
+Alice computes point xk, yk) = dA · QB. Bob computes point xk, yk) = dB ·
+QA. The shared secret is xk (the x coordinate of the point). Most standardized
+
+protocols based on ECDH derive a symmetric key from xk using some hash-
+based key derivation function.
+
+The shared secret calculated by both parties is equal, because dA · QB =
+dA · dB · G = dB · dA · G = dB · QA.
+A.2 Polynomial coefficients
+A polynomial of degree t will be represented by t+1 number of coecients where
+
+the coecient of the highest degree term is non-zero. Coecients of the poly-
+nomial are derived as the BIP-32-derived private keys. A derivation path (eg:
+
+master/sub-master’/purpose’/coin-type’/account’/change/address-index) shall
+be used as the derivation, followed by each hardware wallet owned by the party.
+A.3 Oblivious Transfer (OT)
+A.3.1 Base OT
+For a single base OT, Alice has two inputs m0 and m1 and Bob has an input
+bit c and Bob receives mc from Alice without learning about the other message.
+We do this using a basic Die-Hellman exchange.
+
+Alice and Bob agree upon a curve point G and a prime number p. All calcula-
+tions are to take place under this prime p.
+
+Alice generates a random scalar a, point multiplies it with G and sends it to
+Bob as point A
+
+A = a.G
+
+Bob generates a random scalar b, point multiplies it with G, adds the point A
+only if the bit c is 1, and sends it back to Alice as point B
+if c = 0
+
+B = b.G
+
+if c = 1
+
+B = (b.G) + A
+Alice prepares two keys for encryption, k0 and k1
+k0 : Alice point multiplies a with point B. The abscissa of this point is k0.
+
+k0 = (a.B)x
+
+k1 : Alice subtracts point A from point B and then point multiplies a with B.
+The abscissa of this point is k1.
+
+k1 = (a.(B − A))x
+
+Alice encrypts m0 with k0 and m1 with k1 and sends them to Bob as e0ande1
+respectively.
+Bob generates a decryption key kc by point multiplying b with A and taking
+the abscissa.
+
+kc = (b.A)x
+
+Bob decrypts ec, where c is the input bit, with kc. This is the input messages
+mc
+A.3.2 Correlated OT (COT)
+This part adds a correlation D between m0 and m1. In our case m1 would be
+m0 + D
+
+m1 = m0 + D
+
+This means that Bob’s mc is m0 if c = 0 or m0 + D if c = 1 ergo
+
+mc = m0 + c ∗ D
+
+A.3.3 Implementation
+
+Now we use the above correlated OT to multiply two terms and get their re-
+spective additive shares. Note that we are going to assume that all calculations
+
+occur under the previously agreed upon p.
+Alice’s multiplicative term = x
+Bob’s multiplicative term = y
+Alice’s additive share = U
+Bob’s additive share = V
+Mathematically,
+
+x ∗ y = U + V
+
+Since one OT involves one bit, and say numbers x and y are k bit long, we would
+require k OTs
+
+The process for every OT is going to be the same as the standard Die-
+Hellman exchange but with the following changes -
+
+For ith OT
+m0 is a random scalar Ui
+The correlation between m0 and m1 is going to be x
+m0 = Ui
+m1 = Ui + x
+
+From Bob’s side the chosen bit c is going to be the ith bit of y
+
+c = yi
+
+Subsequently, as noted above
+
+mc = Ui + yi ∗ x
+
+To calculate the additive share U, we calculate the negative weighted sum
+of Ui with powers of 2:
+
+U = - sigma(i=1 to k) (2^i+Ui)
+
+To calculate the additive share V, we calculate the weighted sum of ith mc value
+with powers of 2:
+
+V = sigma(i=1 to k) (2^i*mci)
+Upon expanding we can see this is nothing but
+V = sigma(i=1 to k) (2i ∗ (Ui + yi ∗ x))
+V = sigma(i=1 to k) (2i ∗ Ui) + x ∗ sigma(i=1 to k)(2i ∗ yi)
+V = −U + x ∗ sigma(i=1 to k)(2i ∗ yi)
+V = −U + x ∗ y
+Thus additive shares for Alice and Bob are obtained.

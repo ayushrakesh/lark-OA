@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package cot;
+
+// Message types for COT protocol communication
+message Message {
+  oneof message_type {
+    InitMessage init = 1;
+    BaseOTMessage base_ot = 2;
+    COTMessage cot = 3;
+    ResultMessage result = 4;
+    ErrorMessage error = 5;
+  }
+}
+
+// Initial handshake message
+message InitMessage {
+  bytes public_key = 1;  // ECDH public key (33 bytes for compressed secp256k1)
+  uint32 bit_length = 2; // Number of bits for the multiplicative shares
+}
+
+// Base OT message (A.3.1)
+message BaseOTMessage {
+  bytes point_a = 1;     // Alice's point A = a.G (33 bytes)
+  bytes point_b = 2;     // Bob's point B (33 bytes)
+  bytes encrypted_m0 = 3; // Encrypted m0
+  bytes encrypted_m1 = 4; // Encrypted m1
+}
+
+// Correlated OT message (A.3.2, A.3.3)
+message COTMessage {
+  uint32 bit_index = 1;  // Which bit we're processing (0 to k-1)
+  bytes point_a = 2;     // Alice's point A = a.G
+  bytes point_b = 3;     // Bob's point B
+  bytes encrypted_m0 = 4; // Encrypted Ui
+  bytes encrypted_m1 = 5; // Encrypted Ui + x
+}
+
+// Final result message
+message ResultMessage {
+  bytes multiplicative_share = 1; // Original multiplicative share (32 bytes)
+  bytes additive_share = 2;       // Computed additive share (32 bytes)
+  bool verification_success = 3;  // Whether verification passed
+}
+
+// Error message
+message ErrorMessage {
+  string error_message = 1;
+  uint32 error_code = 2;
+}

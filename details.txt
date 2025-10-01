@@ -1,0 +1,49 @@
+ Overview
+ The task involves building a secure system with a client-server architecture that implements 
+ cryptographic operations, network communication, and secure data exchange.
+ Details
+ Setup :
+
+ Setup a TCP/IP based client and a server.
+ Setup crypto libraries on both client and server side.
+ Setup protocol buffer at both client and server side.
+ COT
+ The client and server should convert their multiplicative shares to additive shares using the MTA 
+ protocol.
+ 1. Generate two random numbers as multiplicative shares on both client and server side. And print 
+ them.
+ 2. Use the MTA protocol to generate the additive shares. Use CoT(Correlated Oblivious Transfer) 
+   for the MTA protocol. You must use the algorithm described in Appendix A.3.1, A.3.2, and A.3.3 
+ of COT.pdf.
+ 3. In the end print the additive shares of both the client and server.
+ Requirements:
+ For server  use cpp for inplementation
+
+ Use trezor crypto for all crypto operations.
+ Use boost asio for all the network operations.
+ Use nanopb for all the protocol buffer operations.
+ For client 
+ Use nodejs for  implementation.
+ Use typescript as the language for implementation.
+ Use crypto module for all crypto operations.
+ Use net module for all the network operations.
+ Use protbufjs for all the protocol buffer operations.
+ Generic Requiements 
+ Use 32-byte random integers for inputs, as required by the secp256k1 elliptic curve's field size.
+ Use the secp256k1 curve for all crypto operations.
+ Use of OOPS and relevant design patterns and data structures along with good coding practices.
+ Good To Have:
+ Uses CMake for build system (for cpp part).
+ Write all code manually, ie don't use AI tools.
+ 
+ Provide the source code as a zipped folder. Don't open source the code publicly, else you will be 
+ disqualified
+ Provide a README file with the details of the implementation and the build instructions.
+ Attach screenshots of the code output for COT (multiplicative and additive shares must be 
+ visible, including successful verification)
+
+ Boost Asio- https://www.codingwiththomas.com/blog/boost-asio-server-client-example- https://github.com/alejandrofsevilla/boost-tcp-server-client
+ Trezor Crypto- https://github.com/trezor/trezor-crypto
+ Protocol Buffer- https://protobuf.dev/overview/- https://github.com/nanopb/nanopb- https://www.npmjs.com/package/protobufjs- https://jpa.kapsi.fi/nanopb/docs/
+ CoT- Appendix A.3.1, A.3.2, and A.3.3 : [COT.pdf](https://drive.google.com/file/
+ d/1vxocILe5d3aUqj0qAwWZGzggCacQC4Q7/view?usp=sharing)- [Reference video for oblivious transfers](https://www.youtube.com/watch?v=hP22X0T_-s4)

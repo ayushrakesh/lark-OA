@@ -1,0 +1,45 @@
+Cypherock Technical Screening Task - SE role 2025
+Overview
+The task involves building a secure system with a client-server architecture that implements cryptographic operations, network communication, and secure data exchange.
+Details
+Setup :
+- Setup a TCP/IP based client and a server.
+- Setup crypto libraries on both client and server side.
+- Setup protocol buffer at both client and server side.
+COT
+The client and server should convert their multiplicative shares to additive shares using the MTA protocol.
+1. Generate two random numbers as multiplicative shares on both client and server side. And print them.
+2. Use the MTA protocol to generate the additive shares. Use CoT(Correlated Oblivious Transfer) for the MTA protocol. You must use the algorithm described in Appendix A.3.1, A.3.2, and A.3.3 of COT.pdf.
+3. In the end print the additive shares of both the client and server.
+Requirements:
+For server -
+- Use CPP for implementation.
+- Use trezor crypto for all crypto operations.
+- Use boost asio for all the network operations.
+- Use nanopb for all the protocol buffer operations.
+For client -
+- Use nodejs for  implementation.
+- Use typescript as the language for implementation.
+- Use crypto module for all crypto operations.
+- Use net module for all the network operations.
+- Use protbufjs for all the protocol buffer operations.
+Generic Requiements -
+- Use 32-byte random integers for inputs, as required by the secp256k1 elliptic curve's field size.
+- Use the secp256k1 curve for all crypto operations.
+- Use of OOPS and relevant design patterns and data structures along with good coding practices.
+- AI-generated responses for COT are incorrect and easy to detect - we’ve designed the problem that way. Reliance on AI to problem-solve will lead to disqualification.
+Good To Have:
+- Uses CMake for build system (for cpp part).
+- Write all code manually, ie don't use AI tools.
+Marking Scheme:
+- COT as per Appendix  A.3.2 and A.3.3 of COT.pdf, manually solved - 6 marks
+- Server and client implementation - 2 marks
+- Correct usage of protocol buffers - 2 marks
+Candidates must score above 8 marks to clear the task.
+Submission:
+- Provide the source code as a zipped folder. Don't open source the code publicly, else you will be disqualified.
+- Provide a README file with the details of the implementation and the build instructions.
+- Attach screenshots of the code output for COT (multiplicative and additive shares must be visible, including successful verification).
+Note:
+- The submission should be submitted via email to hiring@cypherock.com, rohan@cypherock.com and akshit@cypherock.com. Please include your resume along with your submission. 
+- In case of any queries/doubts or need of guidance, please get back to us via the above shared emails.
